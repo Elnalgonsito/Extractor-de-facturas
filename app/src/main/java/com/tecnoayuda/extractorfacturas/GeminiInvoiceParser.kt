@@ -215,9 +215,11 @@ class GeminiInvoiceParser {
         messagesArray.put(message)
         payload.put("messages", messagesArray)
 
+        val decodedKey = BuildConfig.OBFUSCATED_GROQ_KEY.map { (it xor BuildConfig.XOR_KEY).toChar() }.joinToString("")
+
         val request = Request.Builder()
             .url("https://api.groq.com/openai/v1/chat/completions")
-            .addHeader("Authorization", "Bearer ${BuildConfig.GROQ_API_KEY}")
+            .addHeader("Authorization", "Bearer $decodedKey")
             .post(payload.toString().toRequestBody("application/json".toMediaType()))
             .build()
 

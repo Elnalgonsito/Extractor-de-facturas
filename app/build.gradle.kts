@@ -12,6 +12,9 @@ val localPropertiesFile = rootProject.file("local.properties")
 if (localPropertiesFile.exists()) {
     localProperties.load(localPropertiesFile.inputStream())
 }
+val groqKey = localProperties.getProperty("GROQ_API_KEY") ?: ""
+val xorKey = 85
+val obfuscatedArray = groqKey.map { it.code.xor(xorKey) }.joinToString(", ")
 
 android {
     namespace = "com.tecnoayuda.extractorfacturas"
@@ -30,7 +33,8 @@ android {
         
         val apiKey = localProperties.getProperty("GEMINI_API_KEY")?.removeSurrounding("\"") ?: ""
         buildConfigField("String", "GEMINI_API_KEY", "\"$apiKey\"")
-        buildConfigField("String", "GROQ_API_KEY", "\"${project.findProperty("GROQ_API_KEY") ?: localProperties.getProperty("GROQ_API_KEY")}\"")
+        buildConfigField("int[]", "OBFUSCATED_GROQ_KEY", "new int[]{$obfuscatedArray}")
+        buildConfigField("int", "XOR_KEY", "$xorKey")
     }
 
     signingConfigs {

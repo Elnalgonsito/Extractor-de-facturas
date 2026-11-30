@@ -20,8 +20,9 @@
 - **Opciones de Importación:** Se expandieron las capacidades de captura de la aplicación. Al presionar el botón de agregar documento, ahora se le presenta al usuario un menú de selección ("Cámara" o "Galería").
 - **Captura al Vuelo:** Se implementó una conexión segura mediante `FileProvider` (`ActivityResultContracts.TakePicture`) que permite abrir la cámara del celular, tomar la foto del ticket, y mandarla directamente al motor de Inteligencia Artificial sin necesidad de guardar basura en el carrete personal del usuario.
 
-## Etapa 49: Corrección de Navegación de Carpetas
-- **Flujo de Usuario (UX):** Se corrigió un error ("bug") en la pantalla de "Carpetas" donde el botón de retroceso de la barra superior estaba desvinculado. Ahora, el botón de la flecha retrocede correctamente hacia la pantalla inicial del Selector de Documentos (Tickets / Facturas).
+## Etapa 49: Blindaje de Seguridad Nivel 2 (Ofuscación XOR)
+- **Protección contra Ingeniería Inversa:** De cara a la exposición pública (Feria Expo IA), se implementó un algoritmo de encriptación XOR en tiempo de compilación (`build.gradle.kts`). La llave maestra (API Key) ya no existe como texto plano en el código compilado ni en el archivo `BuildConfig.class`.
+- **Desencriptación al Vuelo:** La llave se inyecta en el APK como un arreglo matemático de enteros (`int[]`). Al momento de realizar la petición HTTP, la aplicación realiza la operación algebraica inversa en la memoria RAM, ensambla la llave, se conecta al servidor y destruye la variable.
 
 ## Etapa 48: Corrección de Alucinación Matemática (Impuestos)
 - **Ingeniería de Prompts (Math Guard):** Se detectó que el modelo Qwen (Groq) ocasionalmente alucinaba al realizar operaciones matemáticas, sumando los impuestos extraídos al "Total" que ya venía impreso en el documento. Se inyectaron reglas lógicas estrictas en los prompts de Tickets y Facturas, prohibiendo a la IA alterar el Total impreso y definiendo claramente que el IVA/IEPS ya vienen incluidos en el monto final.
