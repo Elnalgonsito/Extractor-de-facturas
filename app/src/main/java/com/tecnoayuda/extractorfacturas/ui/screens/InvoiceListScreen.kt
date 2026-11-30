@@ -63,14 +63,14 @@ fun InvoiceListScreen(
     val takePictureLauncher = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { success ->
         if (success) {
             tempCameraUri?.let { uri ->
-                onAddInvoiceClick(uri.toString(), "")
+                onAddInvoiceClick(null, uri.toString())
             }
         }
     }
 
     val pickMedia = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri != null) {
-            onAddInvoiceClick("", uri.toString())
+            onAddInvoiceClick(null, uri.toString())
         }
     }
 
